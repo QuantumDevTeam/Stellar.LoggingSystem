@@ -2,8 +2,7 @@
 
 logging system of the engine
 
-A `CoreModule` module of [StellarEngine](https://quantumdevteam.github.io/StellarEngine-Mono/). Its site is https://quantumdevteam.github.io/Stellar.LoggingSystem/, built from the Markdown
-files of `Docs/` with DocFX; the whole engine, with every module, is on the [site of the engine](https://quantumdevteam.github.io/StellarEngine-Mono/).
+A `CoreModule` module of [StellarEngine](prometheus:stellar-engine). Its documentation is on the [docs site](prometheus:stellar-logging), built from the Markdown files of `Docs/`; the whole engine, with every module, is on the [site of the engine](prometheus:stellar-engine).
 
 ## Using it
 
@@ -37,4 +36,4 @@ module starts and take it out when it stops. The catalog never disposes what it 
 stellar modules build Stellar.LoggingSystem --tests
 ```
 
-See [the README](../README.md) for the layout of the module.
+See [the README](https://github.com/QuantumDevTeam/Stellar.LoggingSystem#readme) for the layout of the module.

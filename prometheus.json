@@ -1,0 +1,15 @@
+{
+  "format": "prometheus-repo/1",
+  "project": "stellar-logging",
+  "title": "Stellar.LoggingSystem",
+  "version": {
+    "file": "Stellar.LoggingSystem.stellar.module",
+    "regex": "\"Version\"\\s*:\\s*\"([^\"]+)\""
+  },
+  "docs": [
+    {
+      "path": "Docs"
+    }
+  ],
+  "static": "docfx.json"
+}
