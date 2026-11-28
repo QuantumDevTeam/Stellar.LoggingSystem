@@ -1,0 +1,8 @@
+
+# Navigation of the documentation of the module (the bundle of the site). Paths are relative to this file.
+- name: Home
+  href: index.md
+- name: README
+  href: https://github.com/QuantumDevTeam/Stellar.LoggingSystem#readme
+- name: StellarEngine
+  href: prometheus:stellar-engine
