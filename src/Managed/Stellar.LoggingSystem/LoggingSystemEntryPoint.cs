@@ -1,3 +1,4 @@
+using Stellar.Core.Settings;
 using Stellar.Kernel.Configuration;
 using Stellar.Kernel.EntryPoint;
 using Stellar.Kernel.FileSystem;
@@ -39,7 +40,9 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
         return new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.Read);
     }
 
-    private static FileLogger? MakeFile(LoggingSettings settings, IServiceCatalog services, IEngineInstance engine)
+    private static FileLogger? MakeFileLogger(
+        LoggingSettings settings, IServiceCatalog services, IEngineInstance engine
+    )
     {
         if (settings.EnginePath is { } path)
             return new FileLogger(engine, () => OpenEngine(services, path), minimumLevel: settings.FileLevel);
@@ -53,15 +56,15 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
     {
         if (context.Services is not { } services || context.Engine is not { } engine) return 1;
 
-        var settings = new LoggingSettings(RuntimeConfiguration);
+        var settings = OptionReader.Read<LoggingSettings>(RuntimeConfiguration);
         _services = services;
         _catalog = new LoggerCatalog();
         _logger = new Logger(_catalog);
 
-        _console = new ConsoleLogger(engine, minimumLevel: settings.ConsoleLevel);
+        _console = new ConsoleLogger(engine, minimumLevel: settings.Level);
         _catalog.Add(_console);
 
-        _file = MakeFile(settings, services, engine);
+        _file = MakeFileLogger(settings, services, engine);
         if (_file is not null) _catalog.Add(_file);
 
         services.Set<ILoggerCatalog>(_catalog);

@@ -85,7 +85,7 @@ public sealed class EntryPointTests
     public void APathOfTheDisk_NeedsNoFileSystem()
     {
         string path = Path.Combine(_folder.Path, "logs", "game.log");
-        LoggingSystemEntryPoint entryPoint = Make(("LogPath", path));
+        LoggingSystemEntryPoint entryPoint = Make(("Path", path));
         Run(entryPoint, _services);
         _services.Get<ILogger>().Error("hello");
 
@@ -106,7 +106,7 @@ public sealed class EntryPointTests
 
         for (int run = 0; run < 2; run++)
         {
-            LoggingSystemEntryPoint entryPoint = Make(("LogPath", path));
+            LoggingSystemEntryPoint entryPoint = Make(("Path", path));
             Run(entryPoint, _services);
             Stop(entryPoint);
         }
@@ -120,7 +120,7 @@ public sealed class EntryPointTests
         List<string> calls = new();
         bool mounted = false;
         var written = new MemoryStream();
-        LoggingSystemEntryPoint entryPoint = Make(("LogPath", "user://logs/game.log"));
+        LoggingSystemEntryPoint entryPoint = Make(("Path", "user://logs/game.log"));
         Run(entryPoint, _services);
         var logger = _services.Get<ILogger>();
 
@@ -142,7 +142,7 @@ public sealed class EntryPointTests
     public void Levels_ComeFromTheSettings()
     {
         string path = Path.Combine(_folder.Path, "game.log");
-        LoggingSystemEntryPoint entryPoint = Make(("LogPath", path), ("LogFileLevel", "Error"));
+        LoggingSystemEntryPoint entryPoint = Make(("Path", path), ("FileLevel", "Error"));
         Run(entryPoint, _services);
         _services.Get<ILogger>().Warning("too quiet");
         _services.Get<ILogger>().Error("loud");
@@ -154,7 +154,7 @@ public sealed class EntryPointTests
     [Fact]
     public void ABadSetting_DoesNotStopTheEngine()
     {
-        LoggingSystemEntryPoint entryPoint = Make(("LogPath", "://"), ("LogLevel", "loud"));
+        LoggingSystemEntryPoint entryPoint = Make(("Path", "://"), ("Level", "loud"));
 
         Run(entryPoint, _services).Should().Be(0);
         _services.Get<ILoggerCatalog>().Keys.Should().Equal(LoggerNames.Console);
@@ -165,7 +165,7 @@ public sealed class EntryPointTests
     public void AFileThatCannotBeOpened_DoesNotStopTheEngine()
     {
         // A folder where the file should be
-        LoggingSystemEntryPoint entryPoint = Make(("LogPath", _folder.Path));
+        LoggingSystemEntryPoint entryPoint = Make(("Path", _folder.Path));
 
         Run(entryPoint, _services).Should().Be(0);
         _services.Get<ILogger>().Invoking(logger => logger.Error("m")).Should().NotThrow();

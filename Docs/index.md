@@ -14,14 +14,16 @@ stellar modules sync
 
 ## Settings
 
-In the `Runtime` section of `.stellar.project`, or on the command line (`--stellar:LogPath=logs/game.log`), which wins.
-Names in any case. A value that cannot be read is told in the log and left at its default.
+The module has its own: the `Runtime` section of `Stellar.LoggingSystem.stellar.project`, baked into the module. A game
+changes them with keys `Stellar.LoggingSystem:<Setting>` in the `Runtime` section of its `.stellar.project`, or on the
+command line (`--stellar:Stellar.LoggingSystem:Path=logs/game.log`), which wins. Names in any case. A value that cannot
+be read is told in the log and left at its default.
 
 | Setting | Default | What it is |
 |---|---|---|
-| `LogPath` | none, no file | Where the log is also written. A path of the disk, relative to the folder of the application (`logs/game.log`), needs nothing else. `domain://path` goes through the file system of the engine: the lines wait (up to 1024) till somebody publishes `IFileSystem` and mounts the domain |
-| `LogLevel` | `Debug` | The least serious level of the console |
-| `LogFileLevel` | `Info` | The least serious level of the file |
+| `Path` | none, no file | Where the log is also written. A path of the disk, relative to the folder of the application (`logs/game.log`), needs nothing else. `domain://path` goes through the file system of the engine: the lines wait (up to 1024) till somebody publishes `IFileSystem` and mounts the domain |
+| `Level` | `Debug` | The least serious level of the console |
+| `FileLevel` | `Info` | The least serious level of the file |
 
 The file is appended to, and can be read while the engine runs.
 
