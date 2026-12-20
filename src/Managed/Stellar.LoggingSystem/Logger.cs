@@ -51,7 +51,7 @@ public sealed class Logger
             return;
         }
 
-        var previous = _routing;
+        Logger? previous = _routing;
         _routing = this;
         try
         {
@@ -62,7 +62,7 @@ public sealed class Logger
                 return;
             }
 
-            foreach (var sink in _catalog.Values)
+            foreach (ILogger sink in _catalog.Values)
             {
                 if (ReferenceEquals(sink, this)) continue;
 
