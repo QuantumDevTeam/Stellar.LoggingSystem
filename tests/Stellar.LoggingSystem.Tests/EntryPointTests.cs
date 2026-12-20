@@ -117,7 +117,7 @@ public sealed class EntryPointTests
     [Fact]
     public void APathOfTheEngine_WaitsForTheFileSystemAndForItsDomain()
     {
-        List<string> calls = new();
+        List<string> calls = [];
         bool mounted = false;
         var written = new MemoryStream();
         LoggingSystemEntryPoint entryPoint = Make(("Path", "user://logs/game.log"));

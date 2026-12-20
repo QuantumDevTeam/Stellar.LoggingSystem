@@ -21,7 +21,7 @@ internal sealed class RecordingLogger(string name, LogLevel minimumLevel = LogLe
         {
             lock (_lines)
             {
-                return _lines.ToArray();
+                return [.. _lines];
             }
         }
     }

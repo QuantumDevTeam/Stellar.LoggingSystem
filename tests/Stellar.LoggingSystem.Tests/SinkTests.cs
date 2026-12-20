@@ -271,7 +271,7 @@ public class SinkTests
     [Fact]
     public void File_StartsAgainAfterAStop()
     {
-        List<MemoryStream> streams = new();
+        List<MemoryStream> streams = [];
         FileLogger file = File(() =>
         {
             streams.Add(new MemoryStream());
