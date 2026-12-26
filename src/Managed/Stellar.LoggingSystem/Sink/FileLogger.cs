@@ -44,8 +44,7 @@ public class FileLogger
         bool autoFlush = true,
         LoggerFormat? format = null,
         LogLevel minimumLevel = LogLevel.Info,
-        TextWriter? fallback = null
-    ) : base(LoggerNames.File, true, format, minimumLevel)
+        TextWriter? fallback = null) : base(LoggerNames.File, true, format, minimumLevel)
     {
         _engine = engine ?? throw new ArgumentNullException(nameof(engine));
         _open = open ?? throw new ArgumentNullException(nameof(open));
@@ -67,14 +66,29 @@ public class FileLogger
 
     private bool TryOpen()
     {
-        if (_writer is not null) return true;
-        if (_open() is not { } stream) return false;
+        if (_writer is not null)
+        {
+            return true;
+        }
+
+        if (_open() is not { } stream)
+        {
+            return false;
+        }
 
         _writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = _autoFlush };
 
-        if (_dropped > 0) _writer.WriteLine($"[{_dropped} message(s) were dropped before the log could be opened]");
+        if (_dropped > 0)
+        {
+            _writer.WriteLine($"[{_dropped} message(s) were dropped before the log could be opened]");
+        }
+
         _dropped = 0;
-        while (_pending.TryDequeue(out string? line)) _writer.WriteLine(line);
+        while (_pending.TryDequeue(out string? line))
+        {
+            _writer.WriteLine(line);
+        }
+
         return true;
     }
 
@@ -123,7 +137,10 @@ public class FileLogger
 
         lock (_gate)
         {
-            if (_failed) return;
+            if (_failed)
+            {
+                return;
+            }
 
             try
             {
@@ -134,7 +151,10 @@ public class FileLogger
                 }
 
                 _writer!.WriteLine(line);
-                if (!_autoFlush && level is LogLevel.Error or LogLevel.Exception) _writer.Flush();
+                if (!_autoFlush && level is LogLevel.Error or LogLevel.Exception)
+                {
+                    _writer.Flush();
+                }
             }
             catch (Exception exception)
             {

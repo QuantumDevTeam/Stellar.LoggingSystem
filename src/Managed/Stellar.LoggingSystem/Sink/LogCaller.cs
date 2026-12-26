@@ -17,12 +17,22 @@ internal static class LogCaller
     {
         foreach (StackFrame frame in new StackTrace(false).GetFrames())
         {
-            if (frame.GetMethod() is not { DeclaringType: { } type } method) continue;
-            if (type.Assembly == typeof(LogCaller).Assembly || type == typeof(LoggerExtensions)) continue;
+            if (frame.GetMethod() is not { DeclaringType: { } type } method)
+            {
+                continue;
+            }
+
+            if (type.Assembly == typeof(LogCaller).Assembly || type == typeof(LoggerExtensions))
+            {
+                continue;
+            }
 
             // A loop of an async method or a lambda: <Name>d__0.MoveNext, <>c.<Name>b__0
             string name = Original(type.Name) ?? Original(method.Name) ?? method.Name;
-            while (type.Name.StartsWith('<') && type.DeclaringType is { } outer) type = outer;
+            while (type.Name.StartsWith('<') && type.DeclaringType is { } outer)
+            {
+                type = outer;
+            }
 
             return (type.FullName ?? type.Name, name);
         }

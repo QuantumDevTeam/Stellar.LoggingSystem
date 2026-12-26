@@ -28,14 +28,14 @@ public class ConsoleLogger
         TextWriter? output = null,
         bool? colorized = null,
         LoggerFormat? format = null,
-        LogLevel minimumLevel = LogLevel.Debug
-    ) : base(LoggerNames.Console, true, format, minimumLevel)
+        LogLevel minimumLevel = LogLevel.Debug) : base(LoggerNames.Console, true, format, minimumLevel)
     {
         _engine = engine ?? throw new ArgumentNullException(nameof(engine));
         _output = output ?? Console.Out;
-        _colorized = colorized ?? (output is null
-                                   && !Console.IsOutputRedirected
-                                   && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("NO_COLOR")));
+        _colorized = colorized
+                     ?? (output is null
+                         && !Console.IsOutputRedirected
+                         && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("NO_COLOR")));
     }
 
     /// <inheritdoc/>

@@ -11,7 +11,11 @@ public class LoggerTests
 
     private Logger Logger(params RecordingLogger[] sinks)
     {
-        foreach (RecordingLogger sink in sinks) _catalog.Add(sink).Should().BeTrue();
+        foreach (RecordingLogger sink in sinks)
+        {
+            _catalog.Add(sink).Should().BeTrue();
+        }
+
         return new Logger(_catalog, _fallback);
     }
 
@@ -63,7 +67,10 @@ public class LoggerTests
             }
 
             LoggerFormat format = sink.Format;
-            if (format != LoggerFormat.Default && format.Info != format.Exception) Interlocked.Increment(ref torn);
+            if (format != LoggerFormat.Default && format.Info != format.Exception)
+            {
+                Interlocked.Increment(ref torn);
+            }
         });
 
         torn.Should().Be(0);
@@ -74,7 +81,11 @@ public class LoggerTests
     {
         var sink = new RecordingLogger("A", LogLevel.Success);
 
-        foreach (LogLevel level in Enum.GetValues<LogLevel>()) sink.Log(level, "m");
+        foreach (LogLevel level in Enum.GetValues<LogLevel>())
+        {
+            sink.Log(level, "m");
+        }
+
         sink.Lines.Should().Equal("Success:m", "Warning:m", "Error:m", "Exception:m");
 
         sink.MinimumLevel = LogLevel.Exception;

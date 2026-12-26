@@ -26,10 +26,17 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
     private static Stream? OpenEngine(IServiceCatalog services, FilePath path)
     {
         // Nobody published a file system, or mounted the domain, yet: the logger keeps the lines and asks again
-        if (services.Find<IFileSystem>() is not { } files || !files.Domains.Contains(path.Domain)) return null;
+        if (services.Find<IFileSystem>() is not { } files || !files.Domains.Contains(path.Domain))
+        {
+            return null;
+        }
 
         FilePath directory = path.Parent;
-        if (!directory.IsRoot) files.CreateDirectory(directory);
+        if (!directory.IsRoot)
+        {
+            files.CreateDirectory(directory);
+        }
+
         return files.Open(path, FileOpenOptions.Append);
     }
 
@@ -41,22 +48,30 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
     }
 
     private static FileLogger? MakeFileLogger(
-        LoggingSettings settings, IServiceCatalog services, IEngineInstance engine
-    )
+        LoggingSettings settings, IServiceCatalog services, IEngineInstance engine)
     {
         if (settings.EnginePath is { } path)
+        {
             return new FileLogger(engine, () => OpenEngine(services, path), minimumLevel: settings.FileLevel);
+        }
+
         if (settings.DiskPath is { } disk)
+        {
             return new FileLogger(engine, () => OpenDisk(disk), minimumLevel: settings.FileLevel);
+        }
+
         return null;
     }
 
     /// <inheritdoc />
     public override int Run<TContext>(ref readonly TContext context)
     {
-        if (context.Services is not { } services || context.Engine is not { } engine) return 1;
+        if (context.Services is not { } services || context.Engine is not { } engine)
+        {
+            return 1;
+        }
 
-        var settings = OptionReader.Read<LoggingSettings>(RuntimeConfiguration);
+        LoggingSettings settings = OptionReader.Read<LoggingSettings>(RuntimeConfiguration);
         _services = services;
         _catalog = new LoggerCatalog();
         _logger = new Logger(_catalog);
@@ -65,13 +80,20 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
         _catalog.Add(_console);
 
         _file = MakeFileLogger(settings, services, engine);
-        if (_file is not null) _catalog.Add(_file);
+        if (_file is not null)
+        {
+            _catalog.Add(_file);
+        }
 
         services.Set<ILoggerCatalog>(_catalog);
         services.Set<ILogger>(_logger);
 
         _logger.Info($"Logging started: {_catalog.Count} logger(s)");
-        foreach (string problem in settings.Problems) _logger.Warning(problem);
+        foreach (string problem in settings.Problems)
+        {
+            _logger.Warning(problem);
+        }
+
         return 0;
     }
 
@@ -83,7 +105,9 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
         _logger?.Stop();
 
         foreach (ILogger sink in _catalog?.Values ?? [])
+        {
             sink.Stop();
+        }
     }
 
     /// <inheritdoc />
@@ -99,11 +123,22 @@ public sealed class LoggingSystemEntryPoint(RuntimeConfiguration configuration)
 
     private void Withdraw()
     {
-        if (_services is not { } services) return;
+        if (_services is not { } services)
+        {
+            return;
+        }
+
         _services = null;
 
         // Another module may have put its own there since
-        if (ReferenceEquals(services.Find<ILogger>(), _logger)) services.Remove<ILogger>();
-        if (ReferenceEquals(services.Find<ILoggerCatalog>(), _catalog)) services.Remove<ILoggerCatalog>();
+        if (ReferenceEquals(services.Find<ILogger>(), _logger))
+        {
+            services.Remove<ILogger>();
+        }
+
+        if (ReferenceEquals(services.Find<ILoggerCatalog>(), _catalog))
+        {
+            services.Remove<ILoggerCatalog>();
+        }
     }
 }

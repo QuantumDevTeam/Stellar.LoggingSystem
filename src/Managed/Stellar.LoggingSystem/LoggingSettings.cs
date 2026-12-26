@@ -46,20 +46,36 @@ public sealed class LoggingSettings
     /// <inheritdoc />
     protected override void OnRead()
     {
-        if (Path is not { } text) return;
+        if (Path is not { } text)
+        {
+            return;
+        }
 
         if (text.Contains(FilePath.DomainSeparator, StringComparison.Ordinal))
         {
-            if (FilePath.TryParse(text, out FilePath path) && !path.IsRoot) EnginePath = path;
-            else AddProblem($"{nameof(Path)}: '{text}' is not the path of a file, expected domain://path");
+            if (FilePath.TryParse(text, out FilePath path) && !path.IsRoot)
+            {
+                EnginePath = path;
+            }
+            else
+            {
+                AddProblem($"{nameof(Path)}: '{text}' is not the path of a file, expected domain://path");
+            }
+
             return;
         }
 
         try
         {
             string full = System.IO.Path.GetFullPath(text, AppContext.BaseDirectory);
-            if (System.IO.Path.GetFileName(full).Length > 0) DiskPath = full;
-            else AddProblem($"{nameof(Path)}: '{text}' is a folder, expected a file");
+            if (System.IO.Path.GetFileName(full).Length > 0)
+            {
+                DiskPath = full;
+            }
+            else
+            {
+                AddProblem($"{nameof(Path)}: '{text}' is a folder, expected a file");
+            }
         }
         catch (Exception exception)
             when (exception is ArgumentException
