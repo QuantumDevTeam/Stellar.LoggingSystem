@@ -49,7 +49,10 @@ public sealed class LoggerCatalog()
     protected override string NormalizeKey(string key)
     {
         if (string.IsNullOrWhiteSpace(key))
+        {
             throw new ArgumentException("A logger needs a name", nameof(key));
+        }
+
         return key;
     }
 
@@ -59,6 +62,8 @@ public sealed class LoggerCatalog()
         base.Validate(key, value);
 
         if (value is Logger)
+        {
             throw new ArgumentException("The default logger routes to the catalog: it cannot be in it", nameof(value));
+        }
     }
 }

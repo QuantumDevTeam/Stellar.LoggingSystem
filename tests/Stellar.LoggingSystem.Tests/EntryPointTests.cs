@@ -44,7 +44,7 @@ public sealed class EntryPointTests
     // A file system with one domain, mounted when it is told to
     private static IFileSystem Files(List<string> calls, Func<bool> mounted, MemoryStream written)
     {
-        var domain = Stub.Of<IDomain>((member, args) =>
+        IDomain domain = Stub.Of<IDomain>((member, args) =>
         {
             calls.Add($"{member} {args[0]}");
             return member == nameof(IDomain.Open) ? written : null;
@@ -117,12 +117,12 @@ public sealed class EntryPointTests
     [Fact]
     public void APathOfTheEngine_WaitsForTheFileSystemAndForItsDomain()
     {
-        List<string> calls = new();
+        List<string> calls = [];
         bool mounted = false;
         var written = new MemoryStream();
         LoggingSystemEntryPoint entryPoint = Make(("Path", "user://logs/game.log"));
         Run(entryPoint, _services);
-        var logger = _services.Get<ILogger>();
+        ILogger logger = _services.Get<ILogger>();
 
         logger.Error("before the file system");
         _services.Set(Files(calls, () => mounted, written));

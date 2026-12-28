@@ -29,11 +29,12 @@ public sealed class LoggerMeta
         string name,
         bool isActive = true,
         LoggerFormat? format = null,
-        LogLevel minimumLevel = LogLevel.Debug
-    )
+        LogLevel minimumLevel = LogLevel.Debug)
     {
         if (string.IsNullOrWhiteSpace(name))
+        {
             throw new ArgumentException("A logger needs a name", nameof(name));
+        }
 
         Label = new Label(UID, name);
         _isActive = isActive ? 1 : 0;
@@ -81,8 +82,8 @@ public abstract class LoggerBase(
     string name,
     bool isActive = true,
     LoggerFormat? format = null,
-    LogLevel minimumLevel = LogLevel.Debug
-) : Quant<LoggerMeta>(new LoggerMeta(name, isActive, format, minimumLevel)), ILogger, ILabeled
+    LogLevel minimumLevel = LogLevel.Debug) : Quant<LoggerMeta>(new LoggerMeta(name, isActive, format, minimumLevel)),
+    ILogger, ILabeled
 {
     /// <summary>
     /// Gets the label of the logger.
@@ -128,7 +129,11 @@ public abstract class LoggerBase(
     public void Log(LogLevel level, string message)
     {
         // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-        if (message is null || !MetaQuant.IsActive || !IsEnabled(level)) return;
+        if (message is null || !MetaQuant.IsActive || !IsEnabled(level))
+        {
+            return;
+        }
+
         Write(message, level);
     }
 
@@ -136,7 +141,11 @@ public abstract class LoggerBase(
     public void LogWithoutFormat(string message)
     {
         // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-        if (message is null || !MetaQuant.IsActive) return;
+        if (message is null || !MetaQuant.IsActive)
+        {
+            return;
+        }
+
         Write(message, null);
     }
 

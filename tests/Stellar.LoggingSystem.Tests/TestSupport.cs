@@ -2,6 +2,7 @@ using System.Reflection;
 
 using Stellar.Kernel.Lifecycle;
 using Stellar.Kernel.LoggingSystem;
+using Stellar.Kernel.Timing;
 
 namespace Stellar.LoggingSystem.Tests;
 
@@ -21,14 +22,18 @@ internal sealed class RecordingLogger(string name, LogLevel minimumLevel = LogLe
         {
             lock (_lines)
             {
-                return _lines.ToArray();
+                return [.. _lines];
             }
         }
     }
 
     protected override void Write(string message, LogLevel? level)
     {
-        if (fails) throw new InvalidOperationException("broken");
+        if (fails)
+        {
+            throw new InvalidOperationException("broken");
+        }
+
         lock (_lines)
         {
             _lines.Add($"{level}:{message}");
@@ -62,8 +67,8 @@ public class Stub
     /// <summary>An engine with a name and a clock.</summary>
     public static IEngineInstance Engine(double seconds = 0)
     {
-        var clock = Of<Kernel.Timing.IClock>((member, _) => member == "get_Name" ? "Engine" : seconds);
-        var time = Of<Kernel.Timing.ITimeSystem>((_, _) => clock);
+        IClock clock = Of<Kernel.Timing.IClock>((member, _) => member == "get_Name" ? "Engine" : seconds);
+        ITimeSystem time = Of<Kernel.Timing.ITimeSystem>((_, _) => clock);
         return Of<IEngineInstance>((member, _) => member == "get_Time" ? time : "Main");
     }
 }

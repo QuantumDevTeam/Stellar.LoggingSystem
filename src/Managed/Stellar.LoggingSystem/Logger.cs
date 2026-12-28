@@ -51,25 +51,37 @@ public sealed class Logger
             return;
         }
 
-        var previous = _routing;
+        Logger? previous = _routing;
         _routing = this;
         try
         {
             if (_catalog.Count == 0)
             {
                 if (level is LogLevel.Warning or LogLevel.Error or LogLevel.Exception)
+                {
                     WriteFallback($"[{level}] {message}");
+                }
+
                 return;
             }
 
-            foreach (var sink in _catalog.Values)
+            foreach (ILogger sink in _catalog.Values)
             {
-                if (ReferenceEquals(sink, this)) continue;
+                if (ReferenceEquals(sink, this))
+                {
+                    continue;
+                }
 
                 try
                 {
-                    if (level is not null) sink.Log((LogLevel)level, message);
-                    else sink.LogWithoutFormat(message);
+                    if (level is not null)
+                    {
+                        sink.Log((LogLevel)level, message);
+                    }
+                    else
+                    {
+                        sink.LogWithoutFormat(message);
+                    }
                 }
                 catch (Exception exception)
                 {

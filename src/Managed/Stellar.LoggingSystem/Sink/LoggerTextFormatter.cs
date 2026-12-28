@@ -23,8 +23,7 @@ public static class LoggerTextFormatter
     /// <returns>The line, without a line end.</returns>
     public static string Format(
         LogFormat format, bool colorized, LogLevel level, string message,
-        string loggerName, IEngineInstance engine
-    )
+        string loggerName, IEngineInstance engine)
     {
         string text = colorized ? format.ColorizedFormat ?? format.Format : format.Format;
         DateTime now = DateTime.Now;

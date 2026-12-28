@@ -90,9 +90,11 @@ public class SinkTests
     {
         foreach (LogLevel level in Enum.GetValues<LogLevel>())
         foreach (bool colorized in new[] { false, true })
+        {
             LoggerTextFormatter
                 .Format(LoggerFormat.Default.ForLevel(level), colorized, level, "message", "File", Stub.Engine())
                 .Should().Contain("message").And.Contain(level.ToString());
+        }
     }
 
     [Fact]
@@ -228,7 +230,11 @@ public class SinkTests
         bool ready = false;
         FileLogger file = File(() => ready ? stream : null);
 
-        for (int index = 0; index < FileLogger.MaxPending + 3; index++) file.Info(index.ToString());
+        for (int index = 0; index < FileLogger.MaxPending + 3; index++)
+        {
+            file.Info(index.ToString());
+        }
+
         ready = true;
         file.Info("last");
 
@@ -271,7 +277,7 @@ public class SinkTests
     [Fact]
     public void File_StartsAgainAfterAStop()
     {
-        List<MemoryStream> streams = new();
+        List<MemoryStream> streams = [];
         FileLogger file = File(() =>
         {
             streams.Add(new MemoryStream());
