@@ -68,8 +68,8 @@ public class Stub
     public static IEngineInstance Engine(double seconds = 0)
     {
         IClock clock = Of<Kernel.Timing.IClock>((member, _) => member == "get_Name" ? "Engine" : seconds);
-        ITimeSystem time = Of<Kernel.Timing.ITimeSystem>((_, _) => clock);
-        return Of<IEngineInstance>((member, _) => member == "get_Time" ? time : "Main");
+        ITimingSystem timing = Of<Kernel.Timing.ITimingSystem>((_, _) => clock);
+        return Of<IEngineInstance>((member, _) => member == "get_Timing" ? timing : "Main");
     }
 }
 
