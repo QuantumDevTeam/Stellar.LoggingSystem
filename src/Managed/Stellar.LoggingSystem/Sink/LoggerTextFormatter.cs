@@ -27,7 +27,7 @@ public static class LoggerTextFormatter
     {
         string text = colorized ? format.ColorizedFormat ?? format.Format : format.Format;
         DateTime now = DateTime.Now;
-        IClock clock = engine.Time.Engine;
+        IClock clock = engine.Timing.Engine;
 
         // Walking the stack is most of the price of a line: only for the formats that show it
         (string type, string method) = text.Contains("{8") || text.Contains("{9")
