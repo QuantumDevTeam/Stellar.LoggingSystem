@@ -39,7 +39,8 @@ public class SinkTests
     [Fact]
     public void Formatter_FillsThePlaceholders()
     {
-        Line("{2} {3} {4} {5} {6} {7} {10}", 3723.5).Should()
+        Line("{2} {3} {4} {5} {6} {7} {10}", 3723.5)
+            .Should()
             .Be($"Engine 01:02:03.500 Info Main File {Environment.CurrentManagedThreadId} {{hi}}");
     }
 
@@ -58,7 +59,10 @@ public class SinkTests
 
         new Logger(catalog).Info("m");
 
-        output.ToString().Trim().Should()
+        output
+            .ToString()
+            .Trim()
+            .Should()
             .Be($"{typeof(SinkTests).FullName}.{nameof(ACaller_IsFoundThroughTheRouterAndTheExtensions)}");
     }
 
@@ -69,7 +73,10 @@ public class SinkTests
         var output = new StringWriter();
         new ConsoleLogger(Stub.Engine(), output, false, Caller).Info("m");
 
-        output.ToString().Trim().Should()
+        output
+            .ToString()
+            .Trim()
+            .Should()
             .Be($"{typeof(SinkTests).FullName}.{nameof(ACaller_InAnAsyncMethod_IsTheMethodAsWritten)}");
     }
 
@@ -81,7 +88,10 @@ public class SinkTests
         Action log = () => logger.Info("m");
         log();
 
-        output.ToString().Trim().Should()
+        output
+            .ToString()
+            .Trim()
+            .Should()
             .Be($"{typeof(SinkTests).FullName}.{nameof(ACaller_InALambda_IsTheMethodAroundIt)}");
     }
 
@@ -93,7 +103,9 @@ public class SinkTests
         {
             LoggerTextFormatter
                 .Format(LoggerFormat.Default.ForLevel(level), colorized, level, "message", "File", Stub.Engine())
-                .Should().Contain("message").And.Contain(level.ToString());
+                .Should()
+                .Contain("message")
+                .And.Contain(level.ToString());
         }
     }
 
@@ -132,8 +144,11 @@ public class SinkTests
 
         Parallel.For(0, 500, index => logger.Info(index.ToString()));
 
-        output.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
-            .Should().BeEquivalentTo(Enumerable.Range(0, 500).Select(index => $"Info|{index}"));
+        output
+            .ToString()
+            .Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
+            .Should()
+            .BeEquivalentTo(Enumerable.Range(0, 500).Select(index => $"Info|{index}"));
     }
 
     [Fact]
@@ -311,8 +326,10 @@ public class SinkTests
 
         Parallel.For(0, 500, index => file.Info(index.ToString()));
 
-        Text(stream).Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Should().BeEquivalentTo(Enumerable.Range(0, 500).Select(index => $"Info|{index}"));
+        Text(stream)
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Should()
+            .BeEquivalentTo(Enumerable.Range(0, 500).Select(index => $"Info|{index}"));
     }
 
     private sealed class BrokenStream
