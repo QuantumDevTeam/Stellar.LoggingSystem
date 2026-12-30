@@ -67,8 +67,8 @@ public class Stub
     /// <summary>An engine with a name and a clock.</summary>
     public static IEngineInstance Engine(double seconds = 0)
     {
-        IClock clock = Of<Kernel.Timing.IClock>((member, _) => member == "get_Name" ? "Engine" : seconds);
-        ITimingSystem timing = Of<Kernel.Timing.ITimingSystem>((_, _) => clock);
+        IClock clock = Of<IClock>((member, _) => member == "get_Name" ? "Engine" : seconds);
+        ITimingSystem timing = Of<ITimingSystem>((_, _) => clock);
         return Of<IEngineInstance>((member, _) => member == "get_Timing" ? timing : "Main");
     }
 }

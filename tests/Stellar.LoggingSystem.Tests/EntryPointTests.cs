@@ -134,8 +134,11 @@ public sealed class EntryPointTests
         Stop(entryPoint);
 
         calls.Should().Equal("CreateDirectory logs", "Open logs/game.log");
-        Encoding.UTF8.GetString(written.ToArray()).Should().MatchRegex(
-            "(?s)Logging started.*before the file system.*before the domain.*after.*Logging stopped");
+        Encoding
+            .UTF8.GetString(written.ToArray())
+            .Should()
+            .MatchRegex(
+                "(?s)Logging started.*before the file system.*before the domain.*after.*Logging stopped");
     }
 
     [Fact]
